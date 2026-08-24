@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-saffron-50: #FFF7ED;
+  --color-saffron-100: #FFEAD1;
+  --color-saffron-200: #FFD59E;
+  --color-saffron-300: #FFBE69;
+  --color-saffron-400: #FFA23C;
+  --color-saffron-500: #FF9933;
+  --color-saffron-600: #F2761A;
+  --color-saffron-700: #C45A0E;
+  --color-saffron-800: #8F3F0C;
+  --color-saffron-900: #5C280A;
+  --color-maroon-700: #7A1F1F;
+  --color-gold-400: #E8B84B;
+  --color-cream-50: #FFFBF3;
+  --color-ink-900: #2B1608;
+
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --shadow-lg-warm: 0 10px 15px -3px rgba(242, 118, 26, 0.1), 0 4px 6px -4px rgba(242, 118, 26, 0.1);
+
+  --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 12s linear infinite;
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  @keyframes glow {
+    from { box-shadow: 0 0 10px rgba(255, 153, 51, 0.2); }
+    to { box-shadow: 0 0 30px rgba(255, 153, 51, 0.6); }
+  }
+}
+@layer base {
+    body {
+        @apply bg-gradient-to-b from-saffron-50 via-cream-50 to-saffron-100 min-h-screen text-ink-900 font-sans antialiased relative;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0c16.569 0 30 13.431 30 30S46.569 60 30 60 0 46.569 0 30 13.431 0 30 0zm0 2.4c-15.243 0-27.6 12.357-27.6 27.6S14.757 57.6 30 57.6 57.6 45.243 57.6 30 45.243 2.4 30 2.4zM30 15c8.284 0 15 6.716 15 15s-6.716 15-15 15-15-6.716-15-15 6.716-15 15-15zm0 2.4c-6.959 0-12.6 5.641-12.6 12.6S23.041 42.6 30 42.6 42.6 36.959 42.6 30 36.959 17.4 30 17.4zm0 6.6a6 6 0 110 12 6 6 0 010-12z' fill='%23C45A0E' fill-rule='evenodd'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 60px 60px;
+        pointer-events: none;
+    }
+}
+
+@layer utilities {
+    .gsap-hidden {
+        visibility: hidden;
+    }
+    .perspective-1000 {
+        perspective: 1000px;
+    }
+    .transform-style-3d {
+        transform-style: preserve-3d;
+    }
+}
